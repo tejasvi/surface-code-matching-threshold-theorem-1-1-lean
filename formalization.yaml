@@ -1,0 +1,115 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A matching threshold for the rotated surface code under circuit-level noise: Theorem 1.1"
+  description: >-
+    A Lean 4 proof, using Mathlib, of Theorem 1.1 of the formalized paper: for the memory experiment of the rotated
+    surface code with odd distance d ≥ 3, T ≥ 1 rounds and either basis, with the paper's eight-step
+    syndrome-extraction circuit under circuit-level noise of rate 0 < p ≤ 1.04×10⁻³, decoded by a minimum-weight
+    correction with weights log((1 − r_e)/r_e) for any r_e with q_e(1 − q_e) ≤ r_e ≤ q_e, the probability that some
+    minimum-weight correction predicts the logical flip wrongly is at most ((T + 1)(d + 1)/2) · 2√(c_max p/(1 −
+    c_max p)) · λ^(d−1)/(1 − λ) and at most 0.104 (T + 1)(d + 1) λ^d/(1 − λ), with λ = 31√p and c_max = 154/15.
+    Lean's kernel checks every computation of the proof (decide +kernel); the proof uses only Lean's three standard
+    axioms.
+  authors:
+    - "Tejasvi Singh Tomar"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tejasvi Singh Tomar"
+
+classification:
+  arxiv: [quant-ph, math.PR]
+  msc2020: [81P73, 94B35, 68V20]
+
+sources:
+  - title: "A matching threshold of 2×10⁻³ for the rotated surface code under circuit-level noise"
+    authors:
+      - "Tejasvi Singh Tomar"
+    id: "doi:10.5281/zenodo.23725694"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.23725694"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      The paper and this formalization have the same author. The DOI is that of version 4 of the paper, the version
+      whose numbering is used here; the concept DOI of all versions is 10.5281/zenodo.23472225. The paper is a
+      preprint and has not been peer reviewed. Its Section 10 describes the Lean development; this repository
+      contains the kernel version of the paper's Theorem 1.1.
+
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.23749989"
+    relationship: other
+    note: >-
+      Version 4 of the paper's supplement, whose directory lean4 holds the paper's Lean development: Theorems 1.1,
+      1.2 and 1.3, and Theorem 8.1 for the models it certifies, each theorem in a kernel version and in a native
+      version. This repository contains the import closure of the supplement's kernel version of Theorem 1.1
+      (QEC/Checks/Thm11V3.lean): 432 modules, ported to Lean's module system, with one proof changed
+      (checkAll_native is proved by checkAll_kernel instead of native_decide), the two cases of runInj written in
+      the other order, and build-order imports among the check modules (README, Provenance). The supplement's formal
+      Theorems 1.2, 1.3 and 8.1, and its native circuit-level Theorem 1.1, are not part of this repository.
+
+status:
+  scope: >-
+    Formalized and compared: Theorem 1.1 of the paper, both bounds, for all odd d ≥ 3, T ≥ 1, both bases, 0 < p ≤
+    13/12500 and admissible weights (QEC.Circ.thm11_circuit_kernel). Not formalized in this repository: the paper's
+    other results (the supplement's Lean development has Theorems 1.2 and 1.3, and Theorem 8.1 for the models it
+    certifies). The repository contains the lemmas of the imported modules, among them the reduction of Section 3,
+    the local criterion of Section 4, the assembly of Section 5 (thm11_of_check, instantiated for the circuit by
+    thm11_circuit_of), and the abstract theorem thm11_native (QEC/Thm11/Main.lean), whose criterion check is proved
+    here by checkAll_kernel; the supplement's circuit-level native Theorem 1.1 is not included. The sorry count
+    below counts proofs outside Challenge.lean; Challenge.lean states the compared theorem with sorry, as the
+    comparator expects.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: "QEC.Circ.thm11_circuit_kernel"
+      file: "QEC/Checks/Thm11V3.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        The Lean proofs were written with the help of generative AI tools (publicly available models).
+
+fidelity:
+  divergences: >-
+    The failure probability PfailExp d T B p r is the probability, under the product distribution of the faults (at
+    most one outcome per location, outcome f with probability p π(f)), that some set C of edges of the decoding
+    graph of minimum weight with boundary equal to the observed detectors predicts the logical flip wrongly; the
+    paper proves its bounds for every minimizer, and a bound on this probability holds for every rule that selects
+    one. The effect of the faults is defined by Pauli-frame propagation through the eight steps of a round; the
+    detectors and the logical flip are those of the experiment with the faults injected as frames, measurement
+    errors as flips of the recorded outcomes (physDet, physLog), computed as flips relative to the noiseless run,
+    whose detectors and logical outcome are 0 (paper §1.1; computer-checked in its check V1 for d ≤ 13 and T ≤ 7;
+    not proved in Lean). Weights are log((1 − r_e)/r_e) for any r with q_e (1 − q_e) ≤ r_e ≤ q_e on every edge,
+    where q_e = c_e p is the first-order edge probability (Model.q) (Admissible). The paper states the two bounds as
+    a chain; the theorem states each as an inequality for PfailExp.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    The proof is checked by Lean's kernel. The only sorry term is the proof of the theorem in Challenge.lean, and no
+    Lean file of the repository declares an axiom or uses native_decide or implemented_by outside comments and
+    strings; Axioms.lean reports propext, Classical.choice and Quot.sound. On 16 CPUs, with the project's modules
+    already built, lake comparator with comparator.json accepted the solution (nanoda and Lean's kernel; 2 h 15
+    min). With 2 workers on the export of the Solution's theorem (in con-ron's default mode, --verified), the Lean
+    toolchain's con-ron had not finished on our machine after 45 minutes (about 36.6 GB, summed proportional set
+    sizes; maximum resident set size 37.6 GB). Palomar (pipeline commit 351a8fd) runs a separately supplied con-ron
+    for at most 30 minutes after Palomar's mandatory checkers (Lean's kernel and nanoda) and then records a timeout,
+    or a stop for lack of memory (an OOM kill or resource ceiling recorded by Palomar's supervisor), as a capacity
+    decline, a warning that does not fail the verification (a rejection, or a stop that Palomar does not recognize
+    as a support or capacity decline, fails it); such a decline is expected here (Palomar's con-ron binary was not
+    tested). Three negative controls were rejected (README, Negative controls).
+
+alignment:
+  statements:
+    - source: "Theorem 1.1: both bounds on the failure probability of the memory experiment (the probability that some minimum-weight correction predicts the logical flip wrongly), odd d ≥ 3, T ≥ 1, either basis, 0 < p ≤ 1.04×10⁻³, admissible weights (q_e(1 − q_e) ≤ r_e ≤ q_e on every edge)"
+      lean: "QEC.Circ.thm11_circuit_kernel"
+      module: "QEC.Checks.Thm11V3"
+      status: proved

@@ -1,0 +1,29 @@
+name = "QEC"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["QEC"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+autoImplicit = false
+weak.linter.style.header = false
+maxSynthPendingDepth = 3
+
+# Formalization of "A matching threshold for the rotated surface code under circuit-level noise".
+# Mathlib is pinned by lake-manifest.json (commit c55e6e786f49).
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0-rc3"
+
+# The modules under QEC/: the import closure of QEC.Checks.Thm11V3 (Theorem 1.1, kernel only).
+[[lean_lib]]
+name = "QEC"
+globs = ["QEC.+"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
